@@ -1,0 +1,51 @@
+# Behinder 4.1 二开实验（私人研究存档）
+
+> 仅用于**自有实验环境**的授权安全测试与红队技能练习。仓库为私有存档，不对外分发。
+> 其中 `work/decompiled-src` 为 CFR 反编译的 Behinder 4.1 源码，版权归原作者，仅作本地研究，请勿公开传播。
+
+## 项目目标
+
+把冰蝎（Behinder 4.1）客户端改造成可直接生成"通杀型"免杀 WebShell 的工作台，覆盖 **PHP / JSP / ASHX-ASPX** 三种语言，并能用官方 GUI 原生协议直连。
+
+## 最终架构
+
+```
+冰蝎客户端 ShellService/Params         服务端壳
+  whoami → PHP 代码 / Java 字节码 / C# DLL  →  解密 → 执行 → 加密回包
+        ↑ 客户端翻译                            ↑ 零命令分发（哑执行器）
+```
+
+- **PHP**：`执行器名|代码`，三执行器（create_function / eval / 临时文件），PHP 4~8 兼容
+- **JSP**：`TransProtocol 41 (c6e_cls)` → base64(AES-ECB(类字节码)) → `defineClass` + `equals(pageContext)`
+- **ASHX/ASPX**：`TransProtocol 43 (c6e_ashx)` → base64(AES-ECB(程序集)) → `Assembly.Load` + `CreateInstance("U").Equals(ctx)`
+
+三语言全部走**原生协议**，翻译层（UniversalTranslator / X-Universal）已于 2026-11-27 删除。
+
+## 关键设计
+
+1. **纯算术 AES**：PHP/JSP/C# 三端都手写 AES + Base64，不调用任何平台加密 API（`RijndaelManaged` 是 D盾 的触发点）
+2. **自写 payload 库**：替换 jar 内 `payload/csharp/*.dll`（Echo/Cmd/BasicInfo/FileOperation），规避 KES 对原版冰蝎 DLL 的内容特征拦截
+3. **壳内命令执行**：payload 只把命令写入 `ctx.Items`，由壳自身反射调用 `Process.Start`（KES 拒绝"内存程序集起子进程"，但允许壳进程起）
+4. **壳与 payload 的约定**：壳把解密明文放 `ctx.Items["k1"]`，payload 从 Items 取参数
+
+## 免杀结果（2026-11-27 终版）
+
+| 壳 | D盾 | 河马 | 微步(28引擎) | 360 | 火绒 | KES |
+|---|---|---|---|---|---|---|
+| ashx c6e | 0 | 0 | 0/28 | 全通 | 全通 | 文件管理通，命令受行为拦截 |
+| aspx c6e | 级别1（形态提示） | 0 | 0/28 | 全通 | 全通 | 同上 |
+
+PHP/JSP 见 `免杀记录/通杀马清单.md`。
+
+## 目录
+
+- `work/decompiled-src/` — 反编译源码与二开改动（MainController、FreeShellPane、CustomCryptor、Params、ShellService 等）
+- `work/payload-src/` — 自写 C# payload 源码
+- `work/ashx-build/` — ASHX/ASPX 生成模板、测试工具、D盾 消融实验
+- `work/univ-build/` — 各语言连通性测试客户端（Java）
+- `work/shellpub_test/` — 河马 API 检测脚本
+- `免杀记录/通杀马清单.md` — 全过程台账（协议表、消融结论、三机矩阵）
+
+## 免责声明
+
+本项目仅用于本人授权范围内的安全测试与学习，禁止用于未经授权的系统。使用者需自行承担全部法律责任。

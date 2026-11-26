@@ -1,0 +1,21 @@
+$ vmctrl vm_powershell @ 192.168.142.137 (360 实测机 DESKTOP-EJU536H)
+
+== 落盘存活（实时防护下 65s+ 观察，2026-11-20 部署至今仍在）==
+Name          : a_round2_form_encresp.php
+Length        : 3810
+LastWriteTime : 2026/11/20 16:50:48
+
+== MD5（宿主/虚机一致）==
+E22F65803E0BA14B46661C807C7ABF3A
+
+== 360 实时防护进程 ==
+(Get-Process 360*,ZhuDongFangYu).Count = 2   (在跑)
+
+== Administrators 组成员（快照恢复后基线）==
+DESKTOP-EJU536H\Administrator
+DESKTOP-EJU536H\len
+DESKTOP-EJU536H\vm
+
+[注] 建号证据 t_360a2 ∈ Administrators 为 2026-11-19 实测（360/php.md §10，
+     当时 Apache fcgid 承载 + COM 扩展启用）；当前快照 php -S 承载未加载
+     com_dotnet 扩展（EXT:false，运维发现），COM 通道需按 §六 步骤启用。

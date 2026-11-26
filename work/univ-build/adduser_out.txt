@@ -1,0 +1,2 @@
+$ php work/kaba-connect/kaba2_php.php adduser http://192.168.142.137:8085/a_round2_form_encresp.php t_note360
+DEC=''

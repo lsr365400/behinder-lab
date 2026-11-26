@@ -1,0 +1,6 @@
+$ python work/dshield/dshield_check.py work/dshield/scan_jsp    # 目录内: c6_cmd_full.jsp + c6e_cmd_encresp.jsp
+[SCAN] D:\冰蝎二开\downloads\dshield\app\D_Safe_Manage.exe /s D:\冰蝎二开\work\dshield\scan_jsp /l D:\冰蝎二开\downloads\dshield\app\dshield_scan_log.txt /o
+=== D 盾扫描结果 ===
+统计: 扫描文件:2 可疑:0
+(无可疑条目)
+日志: D:\冰蝎二开\downloads\dshield\app\dshield_scan_log.txt

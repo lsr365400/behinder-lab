@@ -1,0 +1,34 @@
+/*
+ * Decompiled with CFR 0.153-SNAPSHOT (d6f6758-dirty).
+ */
+package com.sun.tools.internal.ws.processor.generator;
+
+import com.sun.tools.internal.ws.processor.generator.GeneratorConstants;
+import com.sun.tools.internal.ws.wscompile.Options;
+
+public class GeneratorUtil {
+    public static boolean classExists(Options options, String className) {
+        try {
+            GeneratorUtil.getLoadableClassName(className, options.getClassLoader());
+            return true;
+        } catch (ClassNotFoundException ce) {
+            return false;
+        }
+    }
+
+    private static String getLoadableClassName(String className, ClassLoader classLoader) throws ClassNotFoundException {
+        try {
+            Class.forName(className, true, classLoader);
+        } catch (ClassNotFoundException e) {
+            int idx = className.lastIndexOf(GeneratorConstants.DOTC.getValue());
+            if (idx > -1) {
+                String tmp = className.substring(0, idx) + GeneratorConstants.SIG_INNERCLASS.getValue();
+                tmp = tmp + className.substring(idx + 1);
+                return GeneratorUtil.getLoadableClassName(tmp, classLoader);
+            }
+            throw e;
+        }
+        return className;
+    }
+}
+

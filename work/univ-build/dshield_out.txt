@@ -1,0 +1,8 @@
+$ python work/dshield/dshield_check.py work/dshield/scan_target
+[SCAN] D:\冰蝎二开\downloads\dshield\app\D_Safe_Manage.exe /s D:\冰蝎二开\work\dshield\scan_target /l D:\冰蝎二开\downloads\dshield\app\dshield_scan_log.txt /o
+=== D 盾扫描结果 ===
+统计: 扫描文件:1 可疑:0
+(无可疑条目)
+日志: D:\冰蝎二开\downloads\dshield\app\dshield_scan_log.txt
+MD5:
+  a_round2_form_encresp.php = E22F65803E0BA14B46661C807C7ABF3A

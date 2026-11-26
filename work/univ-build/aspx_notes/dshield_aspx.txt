@@ -1,0 +1,10 @@
+$ python work/dshield/dshield_check.py work/dshield/scan_aspx    # d3 本体 + d3b 响应加密版
+[SCAN] D:\冰蝎二开\downloads\dshield\app\D_Safe_Manage.exe /s D:\冰蝎二开\work\dshield\scan_aspx /l ... /o
+=== D 盾扫描结果 ===
+统计: 扫描文件:2 可疑:0
+(无可疑条目)
+
+$ python work/dshield/dshield_check.py work/dshield/scan_gen     # 生成器变体×4（初版 gen_aspx_rand + v2 d3b 模板版等）
+=== D 盾扫描结果 ===
+统计: 扫描文件:4 可疑:0
+(无可疑条目)

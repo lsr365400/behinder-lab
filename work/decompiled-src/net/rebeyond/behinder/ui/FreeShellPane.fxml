@@ -1,0 +1,130 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<TabPane prefHeight="560.0" prefWidth="820.0" xmlns="http://javafx.com/javafx/10.0.2-internal" xmlns:fx="http://javafx.com/fxml/1" fx:controller="net.rebeyond.behinder.ui.controller.FreeShellPaneController">
+   <tabs>
+      <Tab closable="false" text="PHP">
+         <content>
+            <VBox spacing="10.0">
+               <padding>
+                  <Insets top="12.0" right="14.0" bottom="12.0" left="14.0" />
+               </padding>
+               <children>
+                  <GridPane hgap="10.0" vgap="10.0">
+                     <children>
+                        <Label text="连接密码" GridPane.columnIndex="0" GridPane.rowIndex="0" />
+                        <TextField fx:id="phpPassTxt" prefWidth="220.0" text="rebeyond" GridPane.columnIndex="1" GridPane.rowIndex="0" />
+                        <Label text="执行器" GridPane.columnIndex="0" GridPane.rowIndex="1" />
+                        <ComboBox fx:id="phpExecCmb" prefWidth="320.0" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+                        <Label text="响应加密" GridPane.columnIndex="0" GridPane.rowIndex="2" />
+                        <ComboBox fx:id="phpInvokerCmb" prefWidth="320.0" GridPane.columnIndex="1" GridPane.rowIndex="2" />
+                        <Label text="变量名" GridPane.columnIndex="0" GridPane.rowIndex="3" />
+                        <ComboBox fx:id="phpKeyHiderCmb" prefWidth="320.0" GridPane.columnIndex="1" GridPane.rowIndex="3" />
+                        <CheckBox fx:id="phpJunkChk" selected="true" text="插入垃圾注释行" GridPane.columnIndex="1" GridPane.rowIndex="4" />
+                        <HBox spacing="10.0" GridPane.columnIndex="1" GridPane.rowIndex="5">
+                           <children>
+                              <Button fx:id="phpGenBtn" onAction="#genPhpShell" text="生成免杀马" />
+                              <Button fx:id="phpCopyBtn" onAction="#copyPhpShell" text="复制结果" />
+                              <Button fx:id="phpSaveBtn" onAction="#savePhpShell" text="保存到文件" />
+                           </children>
+                        </HBox>
+                     </children>
+                  </GridPane>
+                  <Label fx:id="phpStatusLabel" text="生成 PHP 通杀壳" wrapText="true" />
+                  <TextArea fx:id="phpResultTxt" editable="false" prefHeight="300.0" wrapText="true" VBox.vgrow="ALWAYS" />
+               </children>
+            </VBox>
+         </content>
+      </Tab>
+      <Tab closable="false" text="JSP">
+         <content>
+            <VBox spacing="10.0">
+               <padding>
+                  <Insets top="12.0" right="14.0" bottom="12.0" left="14.0" />
+               </padding>
+               <children>
+                  <GridPane hgap="10.0" vgap="10.0">
+                     <children>
+                        <Label text="连接密码" GridPane.columnIndex="0" GridPane.rowIndex="0" />
+                        <TextField fx:id="jspPassTxt" prefWidth="220.0" text="rebeyond" GridPane.columnIndex="1" GridPane.rowIndex="0" />
+                        <CheckBox fx:id="jspRandChk" selected="true" text="标识符随机化" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+                        <HBox spacing="10.0" GridPane.columnIndex="1" GridPane.rowIndex="2">
+                           <children>
+                              <Button fx:id="jspGenBtn" onAction="#genJspShell" text="生成免杀马" />
+                              <Button fx:id="jspCopyBtn" onAction="#copyJspShell" text="复制结果" />
+                              <Button fx:id="jspSaveBtn" onAction="#saveJspShell" text="保存到文件" />
+                           </children>
+                        </HBox>
+                     </children>
+                  </GridPane>
+                  <Label fx:id="jspStatusLabel" text="生成 JSP 通杀壳" wrapText="true" />
+                  <TextArea fx:id="jspResultTxt" editable="false" prefHeight="300.0" wrapText="true" VBox.vgrow="ALWAYS" />
+               </children>
+            </VBox>
+         </content>
+      </Tab>
+      <Tab closable="false" text="ASPX">
+         <content>
+            <VBox spacing="10.0">
+               <padding>
+                  <Insets top="12.0" right="14.0" bottom="12.0" left="14.0" />
+               </padding>
+               <children>
+                  <GridPane hgap="10.0" vgap="10.0">
+                     <children>
+                        <Label text="连接密码" GridPane.columnIndex="0" GridPane.rowIndex="0" />
+                        <TextField fx:id="aspxPassTxt" prefWidth="220.0" text="rebeyond" GridPane.columnIndex="1" GridPane.rowIndex="0" />
+                        <Label text="密钥隐藏" GridPane.columnIndex="0" GridPane.rowIndex="1" />
+                        <ComboBox fx:id="aspxKeyHiderCmb" prefWidth="320.0" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+                        <CheckBox fx:id="aspxRandChk" selected="true" text="变量名随机化" GridPane.columnIndex="1" GridPane.rowIndex="2" />
+                        <CheckBox fx:id="aspxJunkChk" selected="true" text="插入垃圾方法（script块噪声）" GridPane.columnIndex="1" GridPane.rowIndex="3" />
+                        <HBox spacing="10.0" GridPane.columnIndex="1" GridPane.rowIndex="4">
+                           <children>
+                              <Button fx:id="aspxGenBtn" onAction="#genAspxShell" text="生成免杀马" />
+                              <Button fx:id="aspxCopyBtn" onAction="#copyAspxShell" text="复制结果" />
+                              <Button fx:id="aspxSaveBtn" onAction="#saveAspxShell" text="保存到文件" />
+                           </children>
+                        </HBox>
+                     </children>
+                  </GridPane>
+                  <Label fx:id="aspxStatusLabel" text="ASPX 二开壳：官方类加载架构（Assembly 反射 + AES/ECB），配原生协议 c6e_ashx。" wrapText="true" />
+                  <TextArea fx:id="aspxResultTxt" editable="false" prefHeight="300.0" wrapText="true" VBox.vgrow="ALWAYS" />
+               </children>
+            </VBox>
+         </content>
+      </Tab>
+      <Tab closable="false" text="CSharp">
+         <content>
+            <VBox spacing="10.0">
+               <padding>
+                  <Insets top="12.0" right="14.0" bottom="12.0" left="14.0" />
+               </padding>
+               <children>
+                  <GridPane hgap="10.0" vgap="10.0">
+                     <children>
+                        <Label text="连接密码" GridPane.columnIndex="0" GridPane.rowIndex="0" />
+                        <TextField fx:id="ashxPassTxt" prefWidth="220.0" text="rebeyond" GridPane.columnIndex="1" GridPane.rowIndex="0" />
+                        <Label text="密钥隐藏" GridPane.columnIndex="0" GridPane.rowIndex="1" />
+                        <ComboBox fx:id="ashxKeyHiderCmb" prefWidth="320.0" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+                        <CheckBox fx:id="ashxRandChk" selected="true" text="变量名随机化" GridPane.columnIndex="1" GridPane.rowIndex="2" />
+                        <CheckBox fx:id="ashxJunkChk" selected="true" text="插入垃圾方法（类内噪声）" GridPane.columnIndex="1" GridPane.rowIndex="3" />
+                        <HBox spacing="10.0" GridPane.columnIndex="1" GridPane.rowIndex="4">
+                           <children>
+                              <Button fx:id="ashxGenBtn" onAction="#genAshxShell" text="生成免杀马" />
+                              <Button fx:id="ashxCopyBtn" onAction="#copyAshxShell" text="复制结果" />
+                              <Button fx:id="ashxSaveBtn" onAction="#saveAshxShell" text="保存到文件" />
+                           </children>
+                        </HBox>
+                     </children>
+                  </GridPane>
+                  <Label fx:id="ashxStatusLabel" text="ASHX 二开壳：官方类加载架构（IHttpHandler + Assembly 反射 + AES/ECB），配原生协议 c6e_ashx。" wrapText="true" />
+                  <TextArea fx:id="ashxResultTxt" editable="false" prefHeight="300.0" wrapText="true" VBox.vgrow="ALWAYS" />
+               </children>
+            </VBox>
+         </content>
+      </Tab>
+   </tabs>
+</TabPane>

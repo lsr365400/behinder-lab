@@ -1,0 +1,5 @@
+$ php work/kaba-connect/kaba2_php.php pong http://192.168.142.137:8085/a_round2_form_encresp.php
+DEC='PONGKABA2OK'
+[PASS] PHP 响应加密全链通
+$ php work/kaba-connect/kaba2_php.php raw http://192.168.142.137:8085/a_round2_form_encresp.php "echo PHP_VERSION.'@'.getcwd();"
+DEC='7.3.4@C:\\vt'

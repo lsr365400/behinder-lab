@@ -1,0 +1,15 @@
+/*
+ * Decompiled with CFR 0.153-SNAPSHOT (d6f6758-dirty).
+ */
+package sun.tools.jar.resources;
+
+import java.util.ListResourceBundle;
+
+public final class jar_sv
+extends ListResourceBundle {
+    @Override
+    protected final Object[][] getContents() {
+        return new Object[][]{{"error.bad.cflag", "f\u00f6r c-flaggan m\u00e5ste manifest- eller indatafiler anges."}, {"error.bad.eflag", "e-flaggan och manifest med attributet Main-Class kan inte anges \ntillsammans."}, {"error.bad.option", "Ett av alternativen -{ctxu} m\u00e5ste anges."}, {"error.bad.uflag", "f\u00f6r u-flaggan m\u00e5ste manifest-, e-flagg- eller indatafiler anges."}, {"error.cant.open", "kan inte \u00f6ppna: {0} "}, {"error.create.dir", "{0} : kunde inte skapa n\u00e5gon katalog"}, {"error.create.tempfile", "Kunde inte skapa en tillf\u00e4llig fil"}, {"error.illegal.option", "Otill\u00e5tet alternativ: {0}"}, {"error.incorrect.length", "ogiltig l\u00e4ngd vid bearbetning: {0}"}, {"error.nosuch.fileordir", "{0} : det finns ingen s\u00e5dan fil eller katalog"}, {"error.write.file", "Ett fel intr\u00e4ffade vid skrivning till befintlig jar-fil."}, {"out.added.manifest", "tillagt manifestfil"}, {"out.adding", "l\u00e4gger till: {0}"}, {"out.create", "  skapad: {0}"}, {"out.deflated", "({0}% packat)"}, {"out.extracted", "extraherat: {0}"}, {"out.ignore.entry", "ignorerar posten {0}"}, {"out.inflated", " uppackat: {0}"}, {"out.size", "(in = {0}) (ut = {1})"}, {"out.stored", "(0% lagrat)"}, {"out.update.manifest", "uppdaterat manifest"}, {"usage", "Syntax: jar {ctxui}[vfmn0PMe] [jar-file] [manifest-file] [entry-point] [-C dir] files ...\nAlternativ:\n    -c  skapa nytt arkiv\n    -t  lista inneh\u00e5llsf\u00f6rteckning f\u00f6r arkiv\n    -x  extrahera namngivna (eller alla) filer fr\u00e5n arkivet\n    -u  uppdatera befintligt arkiv\n    -v  generera utf\u00f6rliga utdata vid standardutmatning\n    -f  ange arkivfilens namn\n    -m  inkludera manifestinformation fr\u00e5n angivet manifest\n    -n  utf\u00f6r Pack200-normalisering efter att ett nytt arkiv har skapats\n    -e  ange programstartpunkt f\u00f6r frist\u00e5ende applikation \n        som medf\u00f6ljer i en jar-programfil\n    -0  lagra endast; anv\u00e4nd inte zip-komprimering\n    -P  beh\u00e5ll komponenter f\u00f6r inledande '/' (absolut s\u00f6kv\u00e4g) och \"..\" (\u00f6verordnad  katalog) fr\u00e5n filnamn\n    -M  skapa inte n\u00e5gon manifestfil f\u00f6r posterna\n    -i  generera indexinformation f\u00f6r de angivna jar-filerna\n    -C  \u00e4ndra till den angivna katalogen och inkludera f\u00f6ljande fil\nOm en fil \u00e4r en katalog bearbetas den rekursivt.\nNamnen p\u00e5 manifestfilen, arkivfilen och startpunkten anges i samma\nordning som flaggorna 'm', 'f' och 'e'.\n\nExempel 1: S\u00e5 h\u00e4r arkiverar du tv\u00e5 klassfiler i ett arkiv med namnet classes.jar: \n       jar cvf classes.jar Foo.class Bar.class \nExempel 2: Anv\u00e4nd en befintlig manifestfil (mymanifest) och arkivera alla\n           filer fr\u00e5n katalogen 'foo/' till 'classes.jar': \n       jar cvfm classes.jar mymanifest -C foo/ .\n"}};
+    }
+}
+

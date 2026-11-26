@@ -1,0 +1,12 @@
+/*
+ * Decompiled with CFR 0.153-SNAPSHOT (d6f6758-dirty).
+ */
+package com.sun.glass.events;
+
+public class SwipeGesture {
+    public static final int DIR_UP = 1;
+    public static final int DIR_DOWN = 2;
+    public static final int DIR_LEFT = 3;
+    public static final int DIR_RIGHT = 4;
+}
+

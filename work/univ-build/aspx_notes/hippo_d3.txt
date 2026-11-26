@@ -1,0 +1,7 @@
+$ python work/shellpub_test/shellpub_check.py <d3.zip>   # 存量报告回查 tid=7785e9e8
+[POLL] stage=ERR progress=100
+=== 检测报告 ===
+后门/疑似/总数: ?/?/1
+引擎: ? 规则版本: ?
+(无检出条目)
+报告页: https://n.shellpub.com/zip/tid/7785e9e8.html

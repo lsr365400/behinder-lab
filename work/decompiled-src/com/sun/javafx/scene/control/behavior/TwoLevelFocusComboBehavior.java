@@ -1,0 +1,118 @@
+/*
+ * Decompiled with CFR 0.153-SNAPSHOT (d6f6758-dirty).
+ */
+package com.sun.javafx.scene.control.behavior;
+
+import com.sun.javafx.scene.NodeHelper;
+import com.sun.javafx.scene.control.behavior.TwoLevelFocusBehavior;
+import com.sun.javafx.scene.traversal.Direction;
+import com.sun.javafx.scene.traversal.TraversalMethod;
+import javafx.beans.value.ChangeListener;
+import javafx.event.Event;
+import javafx.event.EventDispatcher;
+import javafx.event.EventHandler;
+import javafx.event.EventTarget;
+import javafx.scene.Node;
+import javafx.scene.Scene;
+import javafx.scene.input.KeyEvent;
+import javafx.scene.input.MouseEvent;
+
+public class TwoLevelFocusComboBehavior
+extends TwoLevelFocusBehavior {
+    final EventDispatcher preemptiveEventDispatcher = (event, eventDispatchChain) -> {
+        if (event instanceof KeyEvent && event.getEventType() == KeyEvent.KEY_PRESSED && !((KeyEvent)event).isMetaDown() && !((KeyEvent)event).isControlDown() && !((KeyEvent)event).isAltDown() && this.isExternalFocus()) {
+            EventTarget eventTarget = event.getTarget();
+            switch (((KeyEvent)event).getCode()) {
+                case TAB: {
+                    if (((KeyEvent)event).isShiftDown()) {
+                        NodeHelper.traverse((Node)eventTarget, Direction.PREVIOUS, TraversalMethod.KEY);
+                    } else {
+                        NodeHelper.traverse((Node)eventTarget, Direction.NEXT, TraversalMethod.KEY);
+                    }
+                    event.consume();
+                    break;
+                }
+                case UP: {
+                    NodeHelper.traverse((Node)eventTarget, Direction.UP, TraversalMethod.KEY);
+                    event.consume();
+                    break;
+                }
+                case DOWN: {
+                    NodeHelper.traverse((Node)eventTarget, Direction.DOWN, TraversalMethod.KEY);
+                    event.consume();
+                    break;
+                }
+                case LEFT: {
+                    NodeHelper.traverse((Node)eventTarget, Direction.LEFT, TraversalMethod.KEY);
+                    event.consume();
+                    break;
+                }
+                case RIGHT: {
+                    NodeHelper.traverse((Node)eventTarget, Direction.RIGHT, TraversalMethod.KEY);
+                    event.consume();
+                    break;
+                }
+                case ENTER: {
+                    this.setExternalFocus(false);
+                    this.origEventDispatcher.dispatchEvent(event, eventDispatchChain);
+                    break;
+                }
+                default: {
+                    Scene scene = this.tlNode.getScene();
+                    Event.fireEvent(scene, event);
+                    event.consume();
+                }
+            }
+        }
+        return event;
+    };
+    final EventDispatcher tlfEventDispatcher = (event, eventDispatchChain) -> {
+        if (event instanceof KeyEvent && this.isExternalFocus()) {
+            eventDispatchChain = eventDispatchChain.prepend(this.preemptiveEventDispatcher);
+            return eventDispatchChain.dispatchEvent(event);
+        }
+        return this.origEventDispatcher.dispatchEvent(event, eventDispatchChain);
+    };
+    private final EventHandler<KeyEvent> keyEventListener = keyEvent -> this.postDispatchTidyup(keyEvent);
+    final ChangeListener<Boolean> focusListener = (observableValue, bl, bl2) -> this.setExternalFocus(true);
+    private final EventHandler<MouseEvent> mouseEventListener = mouseEvent -> this.setExternalFocus(false);
+
+    public TwoLevelFocusComboBehavior(Node node) {
+        this.tlNode = node;
+        this.tlNode.addEventHandler(KeyEvent.ANY, this.keyEventListener);
+        this.tlNode.addEventHandler(MouseEvent.MOUSE_PRESSED, this.mouseEventListener);
+        this.tlNode.focusedProperty().addListener(this.focusListener);
+        this.origEventDispatcher = this.tlNode.getEventDispatcher();
+        this.tlNode.setEventDispatcher(this.tlfEventDispatcher);
+    }
+
+    @Override
+    public void dispose() {
+        this.tlNode.removeEventHandler(KeyEvent.ANY, this.keyEventListener);
+        this.tlNode.removeEventHandler(MouseEvent.MOUSE_PRESSED, this.mouseEventListener);
+        this.tlNode.focusedProperty().removeListener(this.focusListener);
+        this.tlNode.setEventDispatcher(this.origEventDispatcher);
+    }
+
+    private Event postDispatchTidyup(Event event) {
+        if (!(!(event instanceof KeyEvent) || event.getEventType() != KeyEvent.KEY_PRESSED || this.isExternalFocus() || ((KeyEvent)event).isMetaDown() || ((KeyEvent)event).isControlDown() || ((KeyEvent)event).isAltDown())) {
+            switch (((KeyEvent)event).getCode()) {
+                case TAB: 
+                case UP: 
+                case DOWN: 
+                case LEFT: 
+                case RIGHT: {
+                    event.consume();
+                    break;
+                }
+                case ENTER: {
+                    this.setExternalFocus(true);
+                    event.consume();
+                    break;
+                }
+            }
+        }
+        return event;
+    }
+}
+

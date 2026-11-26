@@ -1,0 +1,8 @@
+$ python work/shellpub_test/shellpub_check.py upload/gen_jsp_rand.zip 100    # 一次性随机化变体（核心模板不重传）
+[UPLOAD] OK tid=72e87d26-0c23-4e34-819f-f2e434a1b1d4 md5=417bfafc62118646b88826e2ca115094
+[POLL] stage=Finished progress=100
+=== 检测报告 ===
+后门/疑似/总数: ?/?
+引擎: 1.0.0 alpha 规则版本: 27
+(无检出条目)
+报告页: https://n.shellpub.com/zip/tid/72e87d26-0c23-4e34-819f-f2e434a1b1d4.html

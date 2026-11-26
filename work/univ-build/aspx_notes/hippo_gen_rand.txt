@@ -1,0 +1,7 @@
+[UPLOAD] OK tid=c08e6b9b-e9b0-4660-9708-796f6478bc53 md5=860cf60d1d26f22520b5f389ce39826c
+[POLL] stage=Finished progress=100
+=== 检测报告 ===
+后门/疑似/总数: ?/?
+引擎: 1.0.0 alpha 规则版本: 27
+(无检出条目)
+报告页: https://n.shellpub.com/zip/tid/c08e6b9b-e9b0-4660-9708-796f6478bc53.html

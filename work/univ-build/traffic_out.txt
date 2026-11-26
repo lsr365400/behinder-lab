@@ -1,0 +1,19 @@
+$ powershell work/traffic/pktmon_capture.ps1 -Out C:\traffic\phprun -Action start
+PKTMON-STARTED
+$ php work/kaba-connect/kaba2_php.php pong http://192.168.142.137:8085/a_round2_form_encresp.php
+DEC='PONGKABA2OK'  [PASS]
+$ php work/kaba-connect/kaba2_php.php raw ... "echo 'TRAFFIC-CANARY-131925';"
+DEC='TRAFFIC-CANARY-131925'
+$ powershell work/traffic/pktmon_capture.ps1 -Out C:\traffic\phprun -Action stop
+PCAP -> C:\traffic\phprun.pcapng (25273292 bytes)
+$ wsl Suricata 8.0.3 (ET Open 69533 rules) 回放 /mnt/c/traffic/phprun.pcapng  (BPF: tcp port 8085)
+i: pcap: read 1 file, 18 packets, 3505 bytes
+ALERTS=0                      <-- PHP 通杀壳流量：ET Open 0 告警
+
+== 金丝雀对照（同环境同批，证明流水线有效）==
+$ GET http://192.168.142.137:8085/?webr00t=test123  (curl UA)
+$ 回放 /mnt/c/traffic/phpcanary.pcapng
+i: pcap: read 1 file, N packets
+ALERTS=2
+[1:2017701:5] ET ATTACK_RESPONSE webr00t WebShell Access  [P1]  192.168.142.1 -> 192.168.142.137:8085
+[1:2034567:1] ET HUNTING curl User-Agent to Dotted Quad   [P2]  (curl UA 雷区，已知)

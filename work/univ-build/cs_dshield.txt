@@ -1,0 +1,12 @@
+$ python work\dshield\dshield_check.py work\dshield\scan_cs
+[SCAN] D_Safe_Manage.exe /s ...\scan_cs /l dshield_scan_log.txt /o
+
+=== D 盾扫描结果 ===
+统计: 扫描文件:2 可疑:0
+(无可疑条目)
+
+MD5:
+  b_round2_pure.ashx    = F008616CCC68E067462E91663347F7EC
+  d3b_ashx_encresp.ashx = ADC665238E9943E67DDEABB5B5111E8C
+
+A0 校准: benign.ashx 0 分 → 5 分签名是内容特征非形态固有

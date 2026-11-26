@@ -1,0 +1,19 @@
+POST /a_round2_v6.php HTTP/1.1
+Host: 192.168.142.137:8085
+Content-Length: 96
+Connection: keep-alive
+sec-ch-ua-platform: "Windows"
+User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/157.0.0.0 Safari/537.36 Edg/157.0.0.0
+sec-ch-ua: "Not-A.Brand";v="99", "Microsoft Edge";v="157", "Chromium";v="157"
+Content-Type: application/x-www-form-urlencoded; charset=UTF-8
+sec-ch-ua-mobile: ?0
+Accept: */*
+Origin: http://192.168.142.137:8085
+Sec-Fetch-Site: same-origin
+Sec-Fetch-Mode: cors
+Sec-Fetch-Dest: empty
+Referer: http://192.168.142.137:8085/
+Accept-Encoding: gzip, deflate, br, zstd
+Accept-Language: zh-CN,zh;q=0.9,en;q=0.8,en-GB;q=0.7,en-US;q=0.6
+
+d=xMoiDxqIK62yDbAIladFwhJpZ7CiObBCYSGi2pCneS%2FOV1APWvRawlMOT2VP7wEHcWSDrEMFyqRJRIkOsTYCcQ%3D%3D

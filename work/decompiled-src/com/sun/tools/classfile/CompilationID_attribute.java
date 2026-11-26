@@ -1,0 +1,39 @@
+/*
+ * Decompiled with CFR 0.153-SNAPSHOT (d6f6758-dirty).
+ */
+package com.sun.tools.classfile;
+
+import com.sun.tools.classfile.Attribute;
+import com.sun.tools.classfile.ClassReader;
+import com.sun.tools.classfile.ConstantPool;
+import com.sun.tools.classfile.ConstantPoolException;
+import java.io.IOException;
+
+public class CompilationID_attribute
+extends Attribute {
+    public final int compilationID_index;
+
+    CompilationID_attribute(ClassReader classReader, int n, int n2) throws IOException {
+        super(n, n2);
+        this.compilationID_index = classReader.readUnsignedShort();
+    }
+
+    public CompilationID_attribute(ConstantPool constantPool, int n) throws ConstantPoolException {
+        this(constantPool.getUTF8Index("CompilationID"), n);
+    }
+
+    public CompilationID_attribute(int n, int n2) {
+        super(n, 2);
+        this.compilationID_index = n2;
+    }
+
+    String getCompilationID(ConstantPool constantPool) throws ConstantPoolException {
+        return constantPool.getUTF8Value(this.compilationID_index);
+    }
+
+    @Override
+    public <R, D> R accept(Attribute.Visitor<R, D> visitor, D d) {
+        return visitor.visitCompilationID(this, d);
+    }
+}
+
