@@ -655,8 +655,10 @@ implements IShellService {
         if (this.currentType.equals("php")) {
             params.put("content", "");
             params.put("charset", "");
+            params.put("newpath", newName);
+        } else {
+            params.put("newPath", newName);
         }
-        params.put("newPath", newName);
         JSONObject result = this.parseCommonAction("FileOperation", params);
         return result;
     }
