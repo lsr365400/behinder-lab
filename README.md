@@ -34,9 +34,9 @@
 
 | 语言 / 壳 | D盾 | 河马 | 微步（28 引擎） | 360 | 火绒 | 卡巴 KES |
 |---|---|---|---|---|---|---|
-| **PHP** create_function | 0 | 0 检出 | 未上传 | PONG（5.6/7.3/7.4） | PONG | PONG |
+| **PHP** create_function | 0 | 0 检出 | **1/28（GDATA）** | PONG（5.6/7.3/7.4） | PONG | PONG |
 | **PHP** 临时文件 | 0 | 0 检出 | **1/28（GDATA）** | PONG（5.2~8.5） | PONG | PONG |
-| **PHP** eval | 3 级「可疑eval」 | SUSP 疑似 | 未上传 | PONG | PONG | PONG |
+| **PHP** eval | 3 级「可疑eval」 | SUSP 疑似 | **0/28** | PONG | PONG | PONG |
 | **JSP** B 版（c6e_cls，defineClass） | 0 | 0 检出 | **0/28** | 全通 | 全通 | 全通（JRE8） |
 | **ASHX** c6e（类加载 + 自写 payload） | 0（未上榜） | 0 检出 | **0/28** | 全通 | 全通 | 文件管理通，命令受行为拦截 |
 | **ASPX** c6e（同源） | 级别1「单文件ASPX」形态提示 | 0 检出 | **0/28** | 全通 | 全通 | 同上 |
@@ -47,15 +47,36 @@
 - ASPX 的「级别1」是 D盾 对单文件 aspx 的形态提示，空 aspx 也是同级，不属可疑判定
 - KES 命令执行受限是其 System Watcher 行为防护（拒绝内存程序集起子进程），非特征检出
 
+### GDATA 消融实验（PHP，2026-11-27）
+
+| 变体 | 内容 | 微步 |
+|---|---|---|
+| a1 | `echo "ok"` 对照 | 0/28 |
+| a2 | 纯 AES 实现 + 手写 base64 + POST（无 include） | **0/28** |
+| a3 | 临时文件写入 + include（无加密） | **0/28** |
+| a4 | `eval(base64_decode($_POST['d']))` 一行 | **9/28** |
+| a5 | 完整壳去掉临时文件 include | **0/28** |
+| a6 | 完整壳去掉 `执行器名\|代码` 分割 | 1/28（GDATA） |
+| a7 | `fopen/fwrite` + `require` 替代 `file_put_contents`+`include` | 1/28（GDATA） |
+| a9 | AES 换成 XOR + 原样 include | **0/28** |
+
+结论：GDATA 的 `Generic.PHP.Webshell` 触发条件是 **AES 代码形态 + 动态 include 同时存在**；
+单独 AES（a2）或单独 include（a3）都干净，把 AES 换成 XOR（a9）即 0/28。
+→ PHP 8 的临时文件执行器可通过新增 XOR 传输协议实现三引擎全过（待实现）。
+
 ### 微步截图
 
-| PHP（1/28 · GDATA） | JSP B（0/28） |
+| PHP 临时文件（1/28 · GDATA） | PHP eval（0/28） |
 |---|---|
-| ![PHP](免杀记录/微步截图/php.png) | ![JSP](免杀记录/微步截图/jsp.png) |
+| ![PHP](免杀记录/微步截图/php.png) | ![PHP eval](免杀记录/微步截图/php_eval.png) |
 
-| ASHX c6e（0/28） | ASPX c6e（0/28） |
+| JSP B（0/28） | ASHX c6e（0/28） |
 |---|---|
-| ![ASHX](免杀记录/微步截图/ashx.png) | ![ASPX](免杀记录/微步截图/aspx.png) |
+| ![JSP](免杀记录/微步截图/jsp.png) | ![ASHX](免杀记录/微步截图/ashx.png) |
+
+| ASPX c6e（0/28） |
+|---|
+| ![ASPX](免杀记录/微步截图/aspx.png) |
 
 PHP/JSP 的 D盾/河马 细节与三机 PHP 矩阵见 `免杀记录/通杀马清单.md`。
 
