@@ -179,6 +179,18 @@ function main($mode, $path = ".", $hash = "", $blockIndex = "", $blockSize = "",
             }
             echo encrypt(json_encode($result));
             break;
+        case "createFile":
+            $fp = fopen($path, "w");
+            if ($fp) {
+                fclose($fp);
+                $result["status"] = base64_encode("success");
+                $result["msg"] = base64_encode("创建成功");
+            } else {
+                $result["status"] = base64_encode("fail");
+                $result["msg"] = base64_encode("创建失败");
+            }
+            echo encrypt(json_encode($result));
+            break;
         case "createDirectory":
             if (file_exists($path)) {
                 $result["status"] = base64_encode("fail");

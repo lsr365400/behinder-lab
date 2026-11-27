@@ -36,7 +36,7 @@
 |---|---|---|---|---|---|---|
 | **PHP** create_function（XOR 协议） | 0 | 0 检出 | **0/28** | PONG（7.3.4） | PONG（7.3.4） | PONG（7.3.4） |
 | **PHP** 临时文件（XOR 协议） | 0 | 0 检出 | **0/28** | PONG（7.3.4） | PONG（7.3.4） | PONG（7.3.4） |
-| **PHP** eval（XOR 协议） | 3 级「可疑eval」 | SUSP 疑似 | **0/28** | 未测 | 未测 | 未测 |
+| **PHP** eval（XOR 协议） | 3 级「可疑eval」 | SUSP 疑似 | **0/28** | PONG（7.3.4） | 全通（10/10） | PONG（7.3.4） |
 | **JSP** B 版（c6e_cls，defineClass） | 0 | 0 检出 | **0/28** | 全通 | 全通 | 全通（JRE8） |
 | **ASHX** c6e（类加载 + 自写 payload） | 0（未上榜） | 0 检出 | **0/28** | 全通 | 全通 | 文件管理通，命令受行为拦截 |
 | **ASPX** c6e（同源） | 级别1「单文件ASPX」形态提示 | 0 检出 | **0/28** | 全通 | 全通 | 同上 |
@@ -65,20 +65,24 @@
 → 已实现：新增「零字直连-xor」传输协议（id 44/45），PHP 三个执行器全部 XOR 化，
 create_function / 临时文件 微步由 1/28 → **0/28**（河马 0 检出，D盾 待复扫）。
 
-### 功能验证（自定义协议 + 自写 payload）
+### 基础功能矩阵（自定义协议 + 自写 payload，2026-11-27 实测）
 
-| 能力 | PHP（XOR 44） | JSP（c6e_cls 41） | ASHX/ASPX（c6e_ashx 43） |
-|---|---|---|---|
-| doConnect / runCmd / listFiles | ✅ | ✅ | ✅ |
-| 上传（小文件 / 1MB 分块） | ✅ / ✅ | ✅ / ✅ | ✅ / ✅ |
-| 下载（1MB 回读逐字节一致） | ✅ | ✅ | ✅ |
-| 删除 / 重命名 | ✅ | ✅ | ✅ |
-| BasicInfo | ✅ | ✅ | ✅ |
-| 数据库 / 插件 / 代理面板 | 原版 payload，未适配 | 同 | 同（KES 上会被特征拦截） |
+| 语言 / 壳 | 连接 | 命令 | 列目录 | 上传 | 下载 | 删除 | 重命名 | 新建文件 | 新建目录 | 压缩 | BasicInfo | 代码执行 |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| **PHP** create_function（XOR） | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | create_function |
+| **PHP** 临时文件（XOR） | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | include |
+| **PHP** eval（XOR） | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | eval |
+| **JSP** B（c6e_cls） | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | defineClass |
+| **ASHX** c6e | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | Assembly.Load |
+| **ASPX** c6e | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | Assembly.Load |
 
-下载适配说明：自定义协议下原客户端的下载路径（静态 Crypt）不适用，已改为
-`parseCommonAction + base64`，并为 PHP 增加 `downloadb64` 模式、为 JSP 新增 `FileDownload.class` payload、
-ASHX 自写 FileOperation 增加 `download` 模式。
+测试口径：
+- PHP/JSP/ASHX/ASPX 各行均在 **VM2（火绒）** 上经 Behinder 客户端协议完整跑通（10/10 项 + 1MB 分块上传回读逐字节一致）
+- `create_function` / `临时文件` 在 VM1(360)/VM3(KES) 另做回环执行验证（PONG）
+- 命令执行为 `echo FULL_OK` 回显校验；下载为 1MB 随机文件上传后回读逐字节比对
+- PHP 三执行器、JSP B、ASHX、ASPX 在 VM2 均为 **10/10**；360/KES 因防火墙仅做 VM 内回环 PONG 验证
+- ASPX 在 KES 未单独复测（与 ASHX 同一代码路径；KES 环境本轮两次蓝屏/中断）
+- 数据库/插件/代理/内存马面板仍用冰蝎原版 payload，未适配（KES 上会被特征拦截）
 
 ### 微步截图
 
