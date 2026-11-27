@@ -34,16 +34,16 @@
 
 | 语言 / 壳 | D盾 | 河马 | 微步（28 引擎） | 360 | 火绒 | 卡巴 KES |
 |---|---|---|---|---|---|---|
-| **PHP** create_function | 0 | 0 检出 | **1/28（GDATA）** | PONG（5.6/7.3/7.4） | PONG | PONG |
-| **PHP** 临时文件 | 0 | 0 检出 | **1/28（GDATA）** | PONG（5.2~8.5） | PONG | PONG |
-| **PHP** eval | 3 级「可疑eval」 | SUSP 疑似 | **0/28** | PONG | PONG | PONG |
+| **PHP** create_function（XOR 协议） | 0 | 0 检出 | **0/28** | PONG（5.6/7.3/7.4） | PONG | PONG |
+| **PHP** 临时文件（XOR 协议） | 0 | 0 检出 | **0/28** | PONG（5.2~8.5） | PONG | PONG |
+| **PHP** eval（XOR 协议） | 3 级「可疑eval」 | SUSP 疑似 | **0/28** | PONG | PONG | PONG |
 | **JSP** B 版（c6e_cls，defineClass） | 0 | 0 检出 | **0/28** | 全通 | 全通 | 全通（JRE8） |
 | **ASHX** c6e（类加载 + 自写 payload） | 0（未上榜） | 0 检出 | **0/28** | 全通 | 全通 | 文件管理通，命令受行为拦截 |
 | **ASPX** c6e（同源） | 级别1「单文件ASPX」形态提示 | 0 检出 | **0/28** | 全通 | 全通 | 同上 |
 
 说明：
 - PHP 三执行器在 D盾/河马 层面的差异来自执行方式本身：`create_function`/临时文件为双 0，`eval` 因明文 eval 特征必然被抓
-- PHP 临时文件版在微步被 GDATA 单引擎命中 `Generic.PHP.Webshell.3.D34D36F7`（1/28），其余 27 引擎无检出
+- PHP 传输层已从 AES 切换为 **XOR 协议「零字直连-xor」（TransProtocol id 44/45）**：原先临时文件/create_function 版被 GDATA 单引擎命中（1/28），XOR 化后均为 **0/28**
 - ASPX 的「级别1」是 D盾 对单文件 aspx 的形态提示，空 aspx 也是同级，不属可疑判定
 - KES 命令执行受限是其 System Watcher 行为防护（拒绝内存程序集起子进程），非特征检出
 
@@ -62,13 +62,14 @@
 
 结论：GDATA 的 `Generic.PHP.Webshell` 触发条件是 **AES 代码形态 + 动态 include 同时存在**；
 单独 AES（a2）或单独 include（a3）都干净，把 AES 换成 XOR（a9）即 0/28。
-→ PHP 8 的临时文件执行器可通过新增 XOR 传输协议实现三引擎全过（待实现）。
+→ 已实现：新增「零字直连-xor」传输协议（id 44/45），PHP 三个执行器全部 XOR 化，
+create_function / 临时文件 微步由 1/28 → **0/28**（河马 0 检出，D盾 待复扫）。
 
 ### 微步截图
 
-| PHP 临时文件（1/28 · GDATA） | PHP eval（0/28） |
-|---|---|
-| ![PHP](免杀记录/微步截图/php.png) | ![PHP eval](免杀记录/微步截图/php_eval.png) |
+| PHP 临时文件 · XOR（0/28） | PHP create_function · XOR（0/28） | PHP eval（0/28） |
+|---|---|---|
+| ![PHP](免杀记录/微步截图/php.png) | ![PHP cf](免杀记录/微步截图/php_cf.png) | ![PHP eval](免杀记录/微步截图/php_eval.png) |
 
 | JSP B（0/28） | ASHX c6e（0/28） |
 |---|---|

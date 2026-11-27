@@ -33,7 +33,7 @@
                         </HBox>
                      </children>
                   </GridPane>
-                  <Label fx:id="phpStatusLabel" text="生成 PHP 通杀壳" wrapText="true" />
+                  <Label fx:id="phpStatusLabel" text="PHP 通杀壳（XOR 传输层，配协议 零字直连-xor）" wrapText="true" />
                   <TextArea fx:id="phpResultTxt" editable="false" prefHeight="300.0" wrapText="true" VBox.vgrow="ALWAYS" />
                </children>
             </VBox>
