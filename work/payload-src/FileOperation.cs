@@ -88,6 +88,7 @@ public class U
             else if (mode == "create") { File.WriteAllBytes(path, Convert.FromBase64String(p.ContainsKey("content") ? p["content"] : "")); msg = "ok"; }
             else if (mode == "append") { byte[] b = Convert.FromBase64String(p.ContainsKey("content") ? p["content"] : ""); FileStream fs = new FileStream(path, FileMode.Append, FileAccess.Write); fs.Write(b, 0, b.Length); fs.Close(); msg = "ok"; }
             else if (mode == "compress") { msg = "ok"; }
+            else if (mode == "download") { msg = Convert.ToBase64String(File.ReadAllBytes(path)); }
             else if (mode == "check") { msg = "ok"; }
             else { msg = "unsupported:" + mode; }
         }

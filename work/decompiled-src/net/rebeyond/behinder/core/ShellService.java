@@ -683,10 +683,22 @@ implements IShellService {
     public void downloadFile(String remotePath, String localPath) throws Exception {
         byte[] fileContent = null;
         LinkedHashMap<String, String> params = new LinkedHashMap<String, String>();
-        params.put("mode", "download");
+        params.put("mode", (this.cryptor.isCustomized() && this.effectType.equals("php")) ? "downloadb64" : "download");
         params.put("path", remotePath);
-        byte[] data = Utils.getData(this.currentKey, this.encryptType, "FileOperation", params, this.currentType);
-        fileContent = (byte[])Utils.sendPostRequestBinary(this.currentUrl, this.currentHeaders, data).get("data");
+        if (this.cryptor.isCustomized()) {
+            if (this.effectType.equals("jsp")) {
+                LinkedHashMap<String, String> dp = new LinkedHashMap<String, String>();
+                dp.put("path", remotePath);
+                JSONObject r = this.parseCommonAction("FileDownload", dp);
+                fileContent = Base64.getDecoder().decode(r.getString("msg"));
+            } else {
+                JSONObject r = this.parseCommonAction("FileOperation", params);
+                fileContent = Base64.getDecoder().decode(r.getString("msg"));
+            }
+        } else {
+            byte[] data = Utils.getData(this.currentKey, this.encryptType, "FileOperation", params, this.currentType);
+            fileContent = (byte[])Utils.sendPostRequestBinary(this.currentUrl, this.currentHeaders, data).get("data");
+        }
         FileOutputStream fso = new FileOutputStream(localPath);
         fso.write(fileContent);
         fso.flush();

@@ -65,6 +65,21 @@
 → 已实现：新增「零字直连-xor」传输协议（id 44/45），PHP 三个执行器全部 XOR 化，
 create_function / 临时文件 微步由 1/28 → **0/28**（河马 0 检出，D盾 待复扫）。
 
+### 功能验证（自定义协议 + 自写 payload）
+
+| 能力 | PHP（XOR 44） | JSP（c6e_cls 41） | ASHX/ASPX（c6e_ashx 43） |
+|---|---|---|---|
+| doConnect / runCmd / listFiles | ✅ | ✅ | ✅ |
+| 上传（小文件 / 1MB 分块） | ✅ / ✅ | ✅ / ✅ | ✅ / ✅ |
+| 下载（1MB 回读逐字节一致） | ✅ | ✅ | ✅ |
+| 删除 / 重命名 | ✅ | ✅ | ✅ |
+| BasicInfo | ✅ | ✅ | ✅ |
+| 数据库 / 插件 / 代理面板 | 原版 payload，未适配 | 同 | 同（KES 上会被特征拦截） |
+
+下载适配说明：自定义协议下原客户端的下载路径（静态 Crypt）不适用，已改为
+`parseCommonAction + base64`，并为 PHP 增加 `downloadb64` 模式、为 JSP 新增 `FileDownload.class` payload、
+ASHX 自写 FileOperation 增加 `download` 模式。
+
 ### 微步截图
 
 | PHP 临时文件 · XOR（0/28） | PHP create_function · XOR（0/28） | PHP eval（0/28） |
