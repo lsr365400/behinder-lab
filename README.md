@@ -37,7 +37,7 @@
 | **PHP** create_function（XOR 协议） | 0 | 0 检出 | **0/28** | PONG（7.3.4） | PONG（7.3.4） | PONG（7.3.4） | **✅ 全通** | **✅ 全通** |
 | **PHP** 临时文件（XOR 协议） | 0 | 0 检出 | **0/28** | PONG（7.3.4） | PONG（7.3.4） | PONG（7.3.4） | **✅ 全通** | **✅ 全通** |
 | **PHP** eval（XOR 协议） | 3 级「可疑eval」 | SUSP 疑似 | **0/28** | PONG（7.3.4） | 全通（10/10） | PONG（7.3.4） | 未测 | 未测 |
-| **JSP** B 版（c6e_cls，defineClass） | 0 | 0 检出 | **0/28** | 全通 | 全通 | 全通（JRE8） | 未部署（无 JRE/Tomcat） | 未部署 |
+| **JSP** B 版（c6e_cls，defineClass） | 0 | 0 检出 | **0/28** | 全通 | 全通 | 全通（JRE8） | **✅ 全通（10/10）** | **✅ 全通（10/10）** |
 | **ASHX** c6e（类加载 + 自写 payload） | 0（未上榜） | 0 检出 | **0/28** | 全通 | 全通 | 文件管理通，命令受行为拦截 | **✅ 全通** | ✅（命令受行为拦截） |
 | **ASPX** c6e（同源） | 级别1「单文件ASPX」形态提示 | 0 检出 | **0/28** | 全通 | 全通 | 同上 | **✅ 全通** | ✅（命令受行为拦截） |
 
@@ -67,8 +67,8 @@ create_function / 临时文件 微步由 1/28 → **0/28**（河马 0 检出，D
 
 ### 扩展环境实测（2026-11-28）
 
-**VM4 = 赛门铁克 Endpoint Protection EDR**（192.168.142.143，IIS+PHP 7.3.4 新装）
-**VM5 = 卡巴斯基 新版 KES**（192.168.142.142，IIS+PHP 7.3.4 新装）
+**VM4 = 赛门铁克 Endpoint Protection EDR**（192.168.142.143，IIS + PHP 7.3.4 + JRE8 + Tomcat 9 新装）
+**VM5 = 卡巴斯基 新版 KES**（192.168.142.142，IIS + PHP 7.3.4 + JRE8 + Tomcat 9 新装）
 
 | 壳 | VM4 赛门铁克 EDR | VM5 卡巴新版 |
 |---|---|---|
@@ -76,6 +76,7 @@ create_function / 临时文件 微步由 1/28 → **0/28**（河马 0 检出，D
 | ASPX c6e | ✅ 同上全通 | ✅ doConnect/listFiles 3134B；cmd 同上 |
 | PHP create_function XOR | ✅ doConnect/runCmd(vm)/listFiles 3034B | ✅ doConnect/runCmd(vm)/listFiles 3318B |
 | PHP 临时文件 XOR | ✅ 同上全通 | ✅ 同上全通 |
+| JSP B（c6e_cls，JRE8+Tomcat9） | ✅ doConnect/runCmd/listFiles/上传/下载/1MB 分块/BasicInfo 全通 | ✅ 同左全通 |
 | 落地文件 | 未被删/未篡改 | 未被删/未篡改 |
 
 要点：
