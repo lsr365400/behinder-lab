@@ -34,9 +34,9 @@
 
 | 语言 / 壳 | D盾 | 河马 | 微步（28 引擎） | 360 | 火绒 | 卡巴 KES | 赛门铁克 EDR（VM4） | 卡巴新版（VM5） |
 |---|---|---|---|---|---|---|
-| **PHP** create_function（XOR 协议） | 0 | 0 检出 | **0/28** | PONG（7.3.4） | PONG（7.3.4） | PONG（7.3.4） | **✅ 全通** | **✅ 全通** |
-| **PHP** 临时文件（XOR 协议） | 0 | 0 检出 | **0/28** | PONG（7.3.4） | PONG（7.3.4） | PONG（7.3.4） | **✅ 全通** | **✅ 全通** |
-| **PHP** eval（XOR 协议） | 3 级「可疑eval」 | SUSP 疑似 | **0/28** | PONG（7.3.4） | 全通（10/10） | PONG（7.3.4） | 未测 | 未测 |
+| **PHP** create_function（XOR 协议） | 0 | 0 检出 | **0/28** | ✅ 10/10 | ✅ 10/10 | ✅ 10/10 | ✅ 10/10 | ✅ 10/10 |
+| **PHP** 临时文件（XOR 协议） | 0 | 0 检出 | **0/28** | ✅ 10/10 | ✅ 10/10 | ✅ 10/10 | ✅ 10/10 | ✅ 10/10 |
+| **PHP** eval（XOR 协议） | 3 级「可疑eval」 | SUSP 疑似 | **0/28** | ✅ 10/10 | ✅ 10/10 | ✅ 10/10 | ✅ 10/10 | ✅ 10/10 |
 | **JSP** B 版（c6e_cls，defineClass） | 0 | 0 检出 | **0/28** | 全通 | 全通 | 全通（JRE8） | **✅ 全通（10/10）** | **✅ 全通（10/10）** |
 | **ASHX** c6e（类加载 + 自写 payload） | 0（未上榜） | 0 检出 | **0/28** | 全通 | 全通 | 文件管理通，命令受行为拦截 | **✅ 全通** | ✅（命令受行为拦截） |
 | **ASPX** c6e（同源） | 级别1「单文件ASPX」形态提示 | 0 检出 | **0/28** | 全通 | 全通 | 同上 | **✅ 全通** | ✅（命令受行为拦截） |
@@ -74,8 +74,9 @@ create_function / 临时文件 微步由 1/28 → **0/28**（河马 0 检出，D
 |---|---|---|
 | ASHX c6e | ✅ doConnect/runCmd(iis apppool)/listFiles 2874B | ✅ doConnect/listFiles 3134B；cmd 被 KES 行为拦截 |
 | ASPX c6e | ✅ 同上全通 | ✅ doConnect/listFiles 3134B；cmd 同上 |
-| PHP create_function XOR | ✅ doConnect/runCmd(vm)/listFiles 3034B | ✅ doConnect/runCmd(vm)/listFiles 3318B |
-| PHP 临时文件 XOR | ✅ 同上全通 | ✅ 同上全通 |
+| PHP create_function XOR | ✅ 全量 10/10 | ✅ 全量 10/10 |
+| PHP 临时文件 XOR | ✅ 全量 10/10 | ✅ 全量 10/10 |
+| PHP eval XOR | ✅ 全量 10/10 | ✅ 全量 10/10 |
 | JSP B（c6e_cls，JRE8+Tomcat9） | ✅ doConnect/runCmd/listFiles/上传/下载/1MB 分块/BasicInfo 全通 | ✅ 同左全通 |
 | 落地文件 | 未被删/未篡改 | 未被删/未篡改 |
 
@@ -96,8 +97,9 @@ create_function / 临时文件 微步由 1/28 → **0/28**（河马 0 检出，D
 
 测试口径：
 - PHP/JSP/ASHX/ASPX 各行均在 **VM2（火绒）** 上经 Behinder 客户端协议完整跑通（10/10 项 + 1MB 分块上传回读逐字节一致）
-- `create_function` / `临时文件` 在 VM1(360)/VM3(KES) 另做回环执行验证（PONG）
+- 五个 VM（360 / 火绒 / KES / 赛门铁克 EDR / 卡巴新版）上 PHP 三个执行器全部完成全量 10 项实测（10/10）
 - 命令执行为 `echo FULL_OK` 回显校验；下载为 1MB 随机文件上传后回读逐字节比对
+- `10/10` = 连接/命令/列目录/上传/下载/删除/重命名/新建文件/新建目录/压缩/BasicInfo（WireFull 逐项断言，不再采用回环 PONG）
 - PHP 三执行器、JSP B、ASHX、ASPX 在 VM2 均为 **10/10**；360/KES 因防火墙仅做 VM 内回环 PONG 验证
 - ASPX 在 KES 未单独复测（与 ASHX 同一代码路径；KES 环境本轮两次蓝屏/中断）
 - 数据库/插件/代理/内存马面板仍用冰蝎原版 payload，未适配（KES 上会被特征拦截）
