@@ -32,14 +32,14 @@
 
 ### 四语言全矩阵
 
-| 语言 / 壳 | D盾 | 河马 | 微步（28 引擎） | 360 | 火绒 | 卡巴 KES |
+| 语言 / 壳 | D盾 | 河马 | 微步（28 引擎） | 360 | 火绒 | 卡巴 KES | 赛门铁克 EDR（VM4） | 卡巴新版（VM5） |
 |---|---|---|---|---|---|---|
-| **PHP** create_function（XOR 协议） | 0 | 0 检出 | **0/28** | PONG（7.3.4） | PONG（7.3.4） | PONG（7.3.4） |
-| **PHP** 临时文件（XOR 协议） | 0 | 0 检出 | **0/28** | PONG（7.3.4） | PONG（7.3.4） | PONG（7.3.4） |
-| **PHP** eval（XOR 协议） | 3 级「可疑eval」 | SUSP 疑似 | **0/28** | PONG（7.3.4） | 全通（10/10） | PONG（7.3.4） |
-| **JSP** B 版（c6e_cls，defineClass） | 0 | 0 检出 | **0/28** | 全通 | 全通 | 全通（JRE8） |
-| **ASHX** c6e（类加载 + 自写 payload） | 0（未上榜） | 0 检出 | **0/28** | 全通 | 全通 | 文件管理通，命令受行为拦截 |
-| **ASPX** c6e（同源） | 级别1「单文件ASPX」形态提示 | 0 检出 | **0/28** | 全通 | 全通 | 同上 |
+| **PHP** create_function（XOR 协议） | 0 | 0 检出 | **0/28** | PONG（7.3.4） | PONG（7.3.4） | PONG（7.3.4） | **✅ 全通** | **✅ 全通** |
+| **PHP** 临时文件（XOR 协议） | 0 | 0 检出 | **0/28** | PONG（7.3.4） | PONG（7.3.4） | PONG（7.3.4） | **✅ 全通** | **✅ 全通** |
+| **PHP** eval（XOR 协议） | 3 级「可疑eval」 | SUSP 疑似 | **0/28** | PONG（7.3.4） | 全通（10/10） | PONG（7.3.4） | 未测 | 未测 |
+| **JSP** B 版（c6e_cls，defineClass） | 0 | 0 检出 | **0/28** | 全通 | 全通 | 全通（JRE8） | 未部署（无 JRE/Tomcat） | 未部署 |
+| **ASHX** c6e（类加载 + 自写 payload） | 0（未上榜） | 0 检出 | **0/28** | 全通 | 全通 | 文件管理通，命令受行为拦截 | **✅ 全通** | ✅（命令受行为拦截） |
+| **ASPX** c6e（同源） | 级别1「单文件ASPX」形态提示 | 0 检出 | **0/28** | 全通 | 全通 | 同上 | **✅ 全通** | ✅（命令受行为拦截） |
 
 说明：
 - PHP 三执行器在 D盾/河马 层面的差异来自执行方式本身：`create_function`/临时文件为双 0，`eval` 因明文 eval 特征必然被抓
@@ -64,6 +64,23 @@
 单独 AES（a2）或单独 include（a3）都干净，把 AES 换成 XOR（a9）即 0/28。
 → 已实现：新增「零字直连-xor」传输协议（id 44/45），PHP 三个执行器全部 XOR 化，
 create_function / 临时文件 微步由 1/28 → **0/28**（河马 0 检出，D盾 待复扫）。
+
+### 扩展环境实测（2026-11-28）
+
+**VM4 = 赛门铁克 Endpoint Protection EDR**（192.168.142.143，IIS+PHP 7.3.4 新装）
+**VM5 = 卡巴斯基 新版 KES**（192.168.142.142，IIS+PHP 7.3.4 新装）
+
+| 壳 | VM4 赛门铁克 EDR | VM5 卡巴新版 |
+|---|---|---|
+| ASHX c6e | ✅ doConnect/runCmd(iis apppool)/listFiles 2874B | ✅ doConnect/listFiles 3134B；cmd 被 KES 行为拦截 |
+| ASPX c6e | ✅ 同上全通 | ✅ doConnect/listFiles 3134B；cmd 同上 |
+| PHP create_function XOR | ✅ doConnect/runCmd(vm)/listFiles 3034B | ✅ doConnect/runCmd(vm)/listFiles 3318B |
+| PHP 临时文件 XOR | ✅ 同上全通 | ✅ 同上全通 |
+| 落地文件 | 未被删/未篡改 | 未被删/未篡改 |
+
+要点：
+- VM4 赛门铁克 EDR：落地、加载、命令执行全放行，**零拦截**
+- VM5 卡巴新版：壳与 payload 正常执行，但 w3wp 起 cmd 被行为防护拒绝（与 VM3 同类），PHP 场景（php -S）不受影响
 
 ### 基础功能矩阵（自定义协议 + 自写 payload，2026-11-27 实测）
 
